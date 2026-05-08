@@ -1,0 +1,35 @@
+services:
+  # Servicio de PHP + Servidor Web
+  web:
+    image: php:8.2-apache
+    container_name: php_app
+    ports:
+      - "4455:80"
+    volumes:
+      - ./web:/var/www/html
+    networks:
+      - app-network
+
+  # Servicio de Base de Datos
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: asix
+      MYSQL_ROOT_PASSWORD: BukovelUA
+      MYSQL_USER: dpm_user
+      MYSQL_PASSWORD: BukovelUA
+    ports:
+      - "7766:7766"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  db_data:
